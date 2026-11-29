@@ -21,6 +21,7 @@ A small set of [Eggdrop](https://www.eggheads.org/) scripts that run the "stats 
 | --- | --- |
 | [`pisg-service.tcl`](scripts/pisg-service.tcl) | `/msg pisg !request #chan` queues a request. **An op approves it by hand** (`!approve`), then the bot joins, checks the channel is registered with X, logs it, and writes the `pisg` config for it. Cleans up dead channels by itself. |
 | [`pisg-id.tcl`](scripts/pisg-id.tcl) | `!id` in `#pisg` runs a private question-and-answer (nick, aliases, avatar, sex, link) and queues a stats profile for ops approval. |
+| [`pisg-profile.tcl`](scripts/pisg-profile.tcl) | **Profiles**: `pisginfo` (sex, avatar, link), `pisgbio`, `pisgmerge`, `pisgname` (the name the stats show), `pisgshow`, `pisgdel`. The bot identifies people by their X account. |
 | [`pisg-github.tcl`](scripts/pisg-github.tcl) + [`gh-notify.py`](scripts/gh-notify.py) | Says every new commit and release of a GitHub repository in a channel — the project's patch notes. |
 
 Everything is plain Tcl and one Python file. No database, no web server, no extra bot.

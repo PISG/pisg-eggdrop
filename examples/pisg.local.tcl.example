@@ -1,0 +1,9 @@
+# scripts/pisg.local.tcl - settings for pisg-profile.tcl, read after its defaults, so an update never overwrites them.
+# Copy this file next to pisg-profile.tcl and edit it.
+set ::pisg::exe        "/home/pisguser/pisg/pisg"            ;# not run by the bot unless autorun is on
+set ::pisg::url        "https://stats.example.org/pisg/"     ;# where the pages are (with the closing /)
+set ::pisg::chan       "#pisg"
+set ::pisg::outdir     "/var/www/pisg"                       ;# where pisg writes the pages (for the "updated" age)
+set ::pisg::usersfile  "/srv/pisg/users.cfg"                 ;# written by the bot, read by pisg (a group-writable folder)
+set ::pisg::maincfg    "/home/pisguser/pisg/pisg.cfg"        ;# your hand-written <user> lines are protected
+set ::pisg::adminflags "n"                                   ;# who may use pisgdeluser
