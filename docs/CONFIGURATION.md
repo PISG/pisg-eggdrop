@@ -80,3 +80,16 @@ At most 5 lines are printed per run; more commits are summarised in one line wit
 | `logs/<name>.log` | Eggdrop | the channel conversation |
 | `profiles.cfg` | `pisg-id.tcl` | approved profile lines |
 | `gh-notify.json` | `gh-notify.py` | last announced commit and release |
+
+## `pisg-netlist.tcl` (`netlist`)
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `network` | `Undernet` | Name written in the file. |
+| `out` | `/srv/pisg/network-list.json` | The file the bot writes (atomically). `pisg-users.py` copies it next to the pages. |
+| `exclude` | `/srv/pisg/network-exclude.txt` | One channel per line that is never listed. |
+| `min` | `40` | `LIST >min`: only channels with more people than this. Keep it high: a low value makes the server send thousands of lines. |
+| `top` | `60` | How many channels are kept. |
+| `mins` | `60` | Minutes between two `LIST` commands. |
+| `maxtopic` | `160` | Characters kept of each topic. |
+| `block` | adult and spam words | A channel whose name or topic starts a word of this list is left out. |
