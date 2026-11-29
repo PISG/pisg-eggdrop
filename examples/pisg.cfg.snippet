@@ -1,0 +1,13 @@
+# --- add to pisg.cfg -----------------------------------------------------------------------------------
+<set Lang="EN">
+<set OutputFile="/var/www/pisg/index.html">
+
+# One <channel> block per approved channel, written by pisg-service.tcl
+<include="/srv/pisg/channels.auto.cfg">
+
+# Profiles approved with !id
+<include="/srv/pisg/profiles.cfg">
+
+# People who asked not to be in the statistics:
+#   <user nick="Nick" alias="Nick_ Nick-" ignore="Y">
+<include="/srv/pisg/optout.cfg">

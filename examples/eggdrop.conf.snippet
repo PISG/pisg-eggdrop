@@ -1,0 +1,11 @@
+# --- add to eggdrop.conf -------------------------------------------------------------------------------
+# One log file per channel, named <channel>.log: pisg-service.tcl registers the logs and pisg reads them.
+set keep-all-logs 1
+set logfile-suffix ".log"
+
+# Ask X for the +R "registered" check to work, and let the bot talk to the ops channel.
+# (Do NOT put the X password in a file you publish. Keep eggdrop.conf at mode 600.)
+
+source scripts/pisg-service.tcl   ;# request / approve / remove / stats
+source scripts/pisg-id.tcl        ;# optional: !id profiles
+source scripts/pisg-github.tcl    ;# optional: new commits and releases in #pisg
