@@ -30,7 +30,7 @@ namespace eval pisgid {
     variable pending
     array set pending {}
 
-    bind pub - !pisg    pisgid::pub_pisg
+    # bind pub - !pisg    pisgid::pub_pisg  (now answered by pisg-service.tcl)
     bind pub - !id      pisgid::pub_id
     bind pub - !confirm pisgid::pub_confirm
     bind pub - !deny    pisgid::pub_deny

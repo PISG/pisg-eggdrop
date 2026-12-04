@@ -402,7 +402,8 @@ namespace eval pisg {
         set c [string tolower [string trimleft [lindex [regexp -all -inline {\S+} $arg] 0] $trigger]]
         if {$c ne "" && ![string match "pisg*" $c]} { set c "pisg$c" }
         if {$c eq ""} {
-            return [list "Commands: pisginfo, pisgbio, pisgmerge, pisgname, pisgunmerge, pisgshow, pisgdel, pisgdeluser, pisgstats. Use them in the channel with $trigger in front, or in a private message without it. For details: ${trigger}pisghelp <command>, e.g. ${trigger}pisghelp pisgshow." \
+            return [list "Commands: pisginfo, pisgbio, pisgmerge, pisgname, pisgunmerge, pisgshow, pisgdel, pisgdeluser, pisgstats." \
+                "For more info about a command, use: /msg $::botnick pisghelp <command>" \
                 "To change a profile you must be logged in to X with +x, so I can tell who you are."]
         }
         if {![dict exists $h $c]} { return [list "I don't know a command called '[clean $c]'. Try ${trigger}pisghelp."] }

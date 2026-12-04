@@ -7,7 +7,7 @@ Replies to people are `NOTICE`s to that person. Only the short hello and goodbye
 | Command | Where | What happens |
 | --- | --- | --- |
 | `/msg pisg !request #chan` | private message | Queues the request and tells the ops. Answers `Got it. Requests are approved by hand…`. Refuses with a reason when the channel is already waiting, the name is reserved, you already have 2 requests waiting, the queue is full, or the bot is full. One request per hostmask every `cooldown` seconds. |
-| `!stats` | any channel the bot is in | Says that channel's statistics link (once per `statscd` seconds). |
+| `!stats`, `!pisg` | any channel the bot is in | Sends the caller a NOTICE with that channel's statistics link, plus a link to their personal page if they have one (once per nick and channel every `statscd` seconds). |
 
 ## Channel ops and the owner
 
@@ -31,7 +31,7 @@ The ops channel name is never sent to ordinary users.
 
 | Command | Where | What happens |
 | --- | --- | --- |
-| `!pisg` | `#pisg` | Greets and lists the commands. |
+| `!pisg` | `#pisg` | Replaced: now answered by `pisg-service.tcl` in every channel (see `!stats`). |
 | `!id` | `#pisg` | Starts a private Q&A: nick, other nicks, avatar URL, sex, link. The answers become a pisg `<user …>` line and wait for approval. A session that is silent for 10 minutes ends. |
 | `!confirm <nick>` | ops channel | Adds the profile to `profiles.cfg`. The requester is told. |
 | `!deny <nick>` | ops channel | Drops it. The requester is told. |

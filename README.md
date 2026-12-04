@@ -89,7 +89,7 @@ Rehash the bot (`.rehash`), open your ops channel, and you are done. Full walk-t
 | Who | Command | Result |
 | --- | --- | --- |
 | anyone | `/msg pisg !request #chan` | queue a request (max 2 waiting per person) |
-| anyone | `!stats` (in a channel the bot is in) | the link to that channel's statistics |
+| anyone | `!stats` (in a channel the bot is in) | a NOTICE with that channel's statistics link (and their personal page, if any) |
 | channel op | `!remove` | the bot leaves, statistics stop, logs stay |
 | `#pisg` | `!id` | private profile questions, sent to the ops |
 | ops | `!pending` | list the waiting requests |

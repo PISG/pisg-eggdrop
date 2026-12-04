@@ -14,7 +14,8 @@
 # except the 1-2 line hello/goodbye that happens in the channel itself.
 # /msg pisg !remove #chan    -> (channel op or bot owner) bot parts, stats stop updating (logs are kept)
 # /msg pisg !stats [#chan]   -> shows the stats URL
-# !stats works in every channel the bot is in and posts that channel's link to the channel.
+# !stats and !pisg work in every channel the bot is in: NOTICE to the caller with the channel link
+# and, if they have a personal page, their /u/ link.
 # !remove works inside the channel (or by msg with a channel name). #pisg is protected.
 # /msg pisg !rebuild         -> (bot owner) regenerate channels.auto.cfg, e.g. after adding a history log
 #
@@ -99,6 +100,7 @@ namespace eval pisgsvc {
     bind msg - !remove  pisgsvc::msg_remove
     bind pub - !remove  pisgsvc::pub_remove
     bind pub - !stats   pisgsvc::pub_stats
+    bind pub - !pisg    pisgsvc::pub_stats
     bind msg n !rebuild pisgsvc::msg_rebuild
     # Whatever channel the bot joins (requested, or added by hand with .+chan) gets logged.
     bind join - *       pisgsvc::selfjoin
@@ -606,20 +608,37 @@ namespace eval pisgsvc {
         return 1
     }
 
-    # !stats in any channel the bot is in -> that channel's link (rate limited per channel)
+    # !stats / !pisg in any channel the bot is in -> NOTICE to the caller with the channel's link
+    # and, when they have a personal page (/u/<nick>), a second link (rate limited per nick+channel)
     proc pub_stats {nick uhost hand chan text} {
         variable svc
         variable statslast
         set chan [string tolower $chan]
+        set key "[string tolower $nick] $chan"
         set now [clock seconds]
-        if {[info exists statslast($chan)] && ($now - $statslast($chan)) < $svc(statscd)} { return 1 }
-        set statslast($chan) $now
+        if {[info exists statslast($key)] && ($now - $statslast($key)) < $svc(statscd)} { return 1 }
+        set statslast($key) $now
         if {[hasstats $chan]} {
-            puthelp "PRIVMSG $chan :Stats for $chan: [statsurl $chan]"
+            puthelp "NOTICE $nick :Stats for $chan: [statsurl $chan]"
         } else {
-            puthelp "PRIVMSG $chan :I'm not collecting stats for $chan. To add it: /msg [set ::botnick] !request $chan"
+            puthelp "NOTICE $nick :I'm not collecting stats for $chan. To add it: /msg [set ::botnick] !request $chan"
+        }
+        set page [userpage $nick]
+        if {$page ne ""} {
+            puthelp "NOTICE $nick :Your stats, $nick: $svc(baseurl)/u/$page"
         }
         return 1
+    }
+
+    # safe page name of a nick (same rule as pisg-users.py) if its personal page exists, else ""
+    proc userpage {nick} {
+        variable svc
+        set out ""
+        foreach c [split [encoding convertto utf-8 [string tolower $nick]] ""] {
+            if {[regexp {[a-z0-9_-]} $c]} { append out $c } else { append out [format ~%02x [scan $c %c]] }
+        }
+        if {$out ne "" && [file exists "$svc(outdir)/u/$out.html"]} { return $out }
+        return ""
     }
 
     proc msg_rebuild {nick uhost hand text} {

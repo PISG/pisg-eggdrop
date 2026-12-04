@@ -22,7 +22,7 @@ or rehash the bot after a change.
 | `pend_each` | `2` | Requests waiting at once for one nick. |
 | `pend_days` | `7` | A request nobody answered is dropped after this many days, and its author told. |
 | `cooldown` | `30` | Seconds between two `!request` from the same hostmask. |
-| `statscd` | `10` | Seconds between two `!stats` in one channel. |
+| `statscd` | `10` | Seconds between two `!stats` from one nick in one channel. |
 | `regmode` | `R` | Channel mode that proves registration. A channel without it is rejected after joining. |
 | `regwait` | `20` | Seconds to wait for the mode answer before rejecting. |
 | `reserved` | see file | Channel names that can not be requested because their page name would clash with a site page (`index`, `privacy`, `fr`, `u`…). Add every file or folder name your site uses. |
